@@ -1,0 +1,151 @@
+:root {
+  --togo-green: #006a4e;
+  --togo-green-dark: #17382b;
+  --togo-yellow: #f4c542;
+  --togo-red: #c6283d;
+  --togo-cream: #fbf7e9;
+  --togo-sand: #f7e7b0;
+  --togo-border: #dfd3b4;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  background-color: var(--togo-cream);
+  color: var(--togo-green-dark);
+}
+
+header {
+  position: relative;
+  background-color: var(--togo-green);
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.togo-flag {
+  display: block;
+  width: clamp(7rem, 18vw, 9rem);
+  height: auto;
+  margin: 0 auto 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+header::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--togo-red) 0 33.33%,
+    var(--togo-yellow) 33.33% 66.66%,
+    var(--togo-green) 66.66%
+  );
+  content: "";
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h2 {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--togo-red);
+  color: var(--togo-green);
+  font-size: 1.5rem;
+}
+
+header p {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin: 0 0 0.75rem;
+}
+
+nav {
+  background-color: var(--togo-sand);
+  padding: 0.5rem 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--togo-green-dark);
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--togo-green);
+  color: #fff;
+}
+
+a {
+  color: var(--togo-green);
+}
+
+a:hover {
+  color: var(--togo-red);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--togo-red);
+  outline-offset: 3px;
+}
+
+#langues ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.25rem 1rem;
+  padding-left: 1.25rem;
+}
+
+main section {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--togo-border);
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 3px solid var(--togo-yellow);
+}
