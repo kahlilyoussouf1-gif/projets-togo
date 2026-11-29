@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; img-src 'self'; style-src 'self'; script-src 'none'"
+      content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'"
     />
     <title>Découvrir le Togo</title>
     <link rel="stylesheet" href="style.css" />
@@ -44,7 +44,9 @@
         <li><a href="#gastronomie">Gastronomie</a></li>
         <li><a href="#arts">Musique et arts</a></li>
         <li><a href="#tourisme">Tourisme</a></li>
+        <li><a href="#galerie">Galerie photos</a></li>
         <li><a href="#langues">Langues</a></li>
+        <li><a href="#quiz">Quiz sur le Togo</a></li>
       </ul>
     </nav>
     <main>
@@ -59,6 +61,43 @@
       <section id="villes">
         <h2>Villes et régions</h2>
         <p>Lomé, Kpalimé et Kara sont trois villes à découvrir au Togo.</p>
+        <div class="interactive-block">
+          <h3>Choisis une ville</h3>
+          <div
+            class="control-list requires-js"
+            role="group"
+            aria-label="Choisir une ville"
+          >
+            <button
+              type="button"
+              class="choice-button"
+              data-city="lome"
+              aria-pressed="false"
+            >
+              Lomé
+            </button>
+            <button
+              type="button"
+              class="choice-button"
+              data-city="kpalime"
+              aria-pressed="false"
+            >
+              Kpalimé
+            </button>
+            <button
+              type="button"
+              class="choice-button"
+              data-city="kara"
+              aria-pressed="false"
+            >
+              Kara
+            </button>
+          </div>
+          <p id="city-info" class="live-message" aria-live="polite">
+            Active JavaScript dans ton navigateur pour afficher les fiches des
+            villes.
+          </p>
+        </div>
         <figure>
           <img
             src="images/lome-beach.jpg"
@@ -78,6 +117,121 @@
             >.
           </figcaption>
         </figure>
+        <div class="interactive-block">
+          <h3>Explorer les régions</h3>
+          <p>
+            La carte met en évidence une région en rouge. Choisis une région
+            avec les boutons pour changer la sélection.
+          </p>
+          <div class="region-explorer">
+            <div class="region-controls">
+              <div
+                class="control-list requires-js"
+                role="group"
+                aria-label="Choisir une région"
+              >
+                <button
+                  type="button"
+                  class="choice-button"
+                  data-region="maritime"
+                  aria-pressed="true"
+                >
+                  Maritime
+                </button>
+                <button
+                  type="button"
+                  class="choice-button"
+                  data-region="plateaux"
+                  aria-pressed="false"
+                >
+                  Plateaux
+                </button>
+                <button
+                  type="button"
+                  class="choice-button"
+                  data-region="centrale"
+                  aria-pressed="false"
+                >
+                  Centrale
+                </button>
+                <button
+                  type="button"
+                  class="choice-button"
+                  data-region="kara"
+                  aria-pressed="false"
+                >
+                  Kara
+                </button>
+                <button
+                  type="button"
+                  class="choice-button"
+                  data-region="savanes"
+                  aria-pressed="false"
+                >
+                  Savanes
+                </button>
+              </div>
+              <p id="region-info" class="live-message" aria-live="polite">
+                Ville principale : Lomé. La région Maritime se trouve au sud du
+                pays, le long du golfe de Guinée.
+              </p>
+            </div>
+            <div
+              class="region-carousel"
+              role="region"
+              aria-label="Carrousel des cartes des régions du Togo"
+            >
+              <figure class="region-map">
+                <img
+                  id="region-map"
+                  src="330px-Maritime_in_Togo_(2016).svg.png"
+                  alt="Carte du Togo mettant en évidence la région Maritime en rouge."
+                  width="330"
+                  height="503"
+                />
+                <figcaption>
+                  Carte :
+                  <a
+                    id="region-map-source"
+                    href="https://commons.wikimedia.org/wiki/File:Maritime_in_Togo_(2016).svg"
+                    >Maritime in Togo (2016)</a
+                  >, par
+                  <a href="https://commons.wikimedia.org/wiki/User:Isochrone"
+                    >Isochrone</a
+                  >. Données : OCHA HDX, World Databank II et HydroRIVERS.
+                  Licence
+                  <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                    >CC BY-SA 4.0</a
+                  >.
+                </figcaption>
+                <p id="region-map-status" class="map-status" role="status"></p>
+              </figure>
+              <p id="region-position" class="carousel-position">
+                Carte 1 sur 5 : Maritime
+              </p>
+              <div
+                class="carousel-controls requires-js"
+                role="group"
+                aria-label="Commandes du carrousel"
+              >
+                <button
+                  id="region-previous"
+                  type="button"
+                  class="choice-button"
+                >
+                  Région précédente
+                </button>
+                <button
+                  id="region-next"
+                  type="button"
+                  class="choice-button"
+                >
+                  Région suivante
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
       <section id="culture">
         <h2>Cultures et traditions</h2>
@@ -128,6 +282,29 @@
             >.
           </figcaption>
         </figure>
+        <div class="fact-list">
+          <details class="fact-card">
+            <summary>Le savais-tu ? — Evala</summary>
+            <p>
+              Evala est une fête traditionnelle kabyè qui comprend notamment
+              des combats de lutte.
+            </p>
+          </details>
+          <details class="fact-card">
+            <summary>Le savais-tu ? — Adossa</summary>
+            <p>
+              La fête Adossa est célébrée à Sokodé et rassemble des habitants
+              autour de traditions locales.
+            </p>
+          </details>
+          <details class="fact-card">
+            <summary>Le savais-tu ? — Koutammakou</summary>
+            <p>
+              Le paysage culturel de Koutammakou, pays des Batammariba, est
+              inscrit au patrimoine mondial de l’UNESCO.
+            </p>
+          </details>
+        </div>
       </section>
       <section id="gastronomie">
         <h2>La gastronomie togolaise</h2>
@@ -204,6 +381,180 @@
           </figcaption>
         </figure>
       </section>
+      <section id="galerie">
+        <h2>Galerie photos</h2>
+        <p>Choisis un thème pour filtrer les photos.</p>
+        <div
+          class="control-list gallery-filters requires-js"
+          role="group"
+          aria-label="Filtrer les photos"
+        >
+          <button
+            type="button"
+            class="choice-button"
+            data-filter="tout"
+            aria-pressed="true"
+          >
+            Tout
+          </button>
+          <button
+            type="button"
+            class="choice-button"
+            data-filter="villes"
+            aria-pressed="false"
+          >
+            Villes
+          </button>
+          <button
+            type="button"
+            class="choice-button"
+            data-filter="traditions"
+            aria-pressed="false"
+          >
+            Traditions
+          </button>
+          <button
+            type="button"
+            class="choice-button"
+            data-filter="gastronomie"
+            aria-pressed="false"
+          >
+            Gastronomie
+          </button>
+          <button
+            type="button"
+            class="choice-button"
+            data-filter="arts"
+            aria-pressed="false"
+          >
+            Arts
+          </button>
+          <button
+            type="button"
+            class="choice-button"
+            data-filter="tourisme"
+            aria-pressed="false"
+          >
+            Tourisme
+          </button>
+        </div>
+        <p id="gallery-status" class="live-message" aria-live="polite">
+          La galerie contient 6 photos. Active JavaScript pour la filtrer.
+        </p>
+        <div class="photo-gallery">
+          <figure class="gallery-item" data-category="villes">
+            <img
+              src="images/lome-beach.jpg"
+              alt="Plage de Lomé au coucher du soleil."
+              width="1200"
+              height="798"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Plage de Lomé</strong><br />
+              Photo : Philip Nalangan,
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Lome_Beach_Togo_1.jpg"
+                >« Lome Beach Togo 1 »</a
+              >,
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >.
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="traditions">
+            <img
+              src="images/adossa-festival.jpg"
+              alt="Cavalier en tenue traditionnelle pendant la fête Adossa."
+              width="1280"
+              height="1600"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fête Adossa</strong><br />
+              Photo : Farouk Talented,
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Adossa_Sokod%C3%A9_TOGO_Aril_Shots.jpg"
+                >« Adossa Sokodé TOGO Aril Shots »</a
+              >,
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >.
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="traditions">
+            <img
+              src="images/evala-wrestling.jpg"
+              alt="Deux lutteurs pendant une épreuve d’Evala."
+              width="443"
+              height="622"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Evala</strong><br />
+              Photo : TALAKA Ankou,
+              <a href="https://commons.wikimedia.org/wiki/File:Evala.jpg"
+                >« Evala »</a
+              >,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+              >.
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="gastronomie">
+            <img
+              src="images/togolese-meal.png"
+              alt="Fufu servi avec du poisson, une sauce rouge et des légumes."
+              width="600"
+              height="546"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Un plat togolais</strong><br />
+              Photo fournie par Kahlil, utilisée avec autorisation.
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="arts">
+            <img
+              src="images/togo-drumming.jpg"
+              alt="Des musiciens jouent des tambours sur une plage au Togo."
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Musique et percussions</strong><br />
+              Photo : Roxane Kamphuis,
+              <a href="https://commons.wikimedia.org/wiki/File:Music_passion.jpg"
+                >« Music passion »</a
+              >,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+              >.
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="tourisme">
+            <img
+              src="images/koutammakou-house.jpg"
+              alt="Maisons traditionnelles en terre à Koutammakou."
+              width="1280"
+              height="960"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Koutammakou</strong><br />
+              Photo : Erik Kristensen,
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Togo_Taberma_house_02.jpg"
+                >« Togo Taberma house 02 »</a
+              >,
+              <a href="https://creativecommons.org/licenses/by/2.0/"
+                >CC BY 2.0</a
+              >.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <section id="langues">
         <h2>Langues du Togo</h2>
         <p>
@@ -254,6 +605,82 @@
           <li>Western Xwla Gbe</li>
           <li>Wudu</li>
         </ul>
+        <h3>Écouter quelques mots</h3>
+        <p>
+          Écoute ces enregistrements en éwé et en kabiyè. Ils illustrent la
+          prononciation des mots transcrits.
+        </p>
+        <div class="audio-list">
+          <article class="audio-card">
+            <h4>Éwé — « dzĩ »</h4>
+            <audio
+              controls
+              preload="none"
+              aria-label="Prononciation de « dzĩ » en éwé"
+              data-status="ewe-audio-status"
+            >
+              <source
+                src="LL-Q30005_(ewe)-ElsaBester-dzĩ.wav"
+                type="audio/wav"
+              />
+              Ton navigateur ne prend pas en charge la lecture audio.
+            </audio>
+            <p>
+              Enregistrement : ElsaBester, Lingua Libre, licence CC0 1.0.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:LL-Q30005_(ewe)-ElsaBester-dzĩ.wav"
+                >Source</a
+              >.
+            </p>
+            <p id="ewe-audio-status" class="media-status" role="status"></p>
+          </article>
+          <article class="audio-card">
+            <h4>Kabiyè — « Avion »</h4>
+            <audio
+              controls
+              preload="none"
+              aria-label="Prononciation de « Avion » en kabiyè"
+              data-status="kabiye-audio-status"
+            >
+              <source
+                src="LL-Q35475_(kbp)-Hermannkass-Avion.wav"
+                type="audio/wav"
+              />
+              Ton navigateur ne prend pas en charge la lecture audio.
+            </audio>
+            <p>
+              Enregistrement : Hermannkass, Lingua Libre, licence CC0 1.0.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:LL-Q35475_(kbp)-Hermannkass-Avion.wav"
+                >Source</a
+              >.
+            </p>
+            <p id="kabiye-audio-status" class="media-status" role="status"></p>
+          </article>
+        </div>
+      </section>
+      <section id="quiz">
+        <h2>Teste tes connaissances sur le Togo</h2>
+        <p>
+          Réponds à cinq questions à choix multiples et vrai/faux. Une
+          explication s’affichera après chaque réponse.
+        </p>
+        <p class="js-required">
+          Active JavaScript dans ton navigateur pour lancer le quiz.
+        </p>
+        <div class="quiz-panel requires-js">
+          <p id="quiz-progress" class="quiz-progress" aria-live="polite"></p>
+          <h3 id="quiz-question" tabindex="-1"></h3>
+          <div id="quiz-answers" class="quiz-answers"></div>
+          <p id="quiz-feedback" class="live-message" role="status"></p>
+          <button id="quiz-next" class="action-button" type="button" hidden>
+            Question suivante
+          </button>
+          <p id="quiz-result" class="quiz-result" role="status" hidden></p>
+          <button id="quiz-restart" class="action-button" type="button" hidden>
+            Recommencer le quiz
+          </button>
+        </div>
       </section>
     </main>
     <footer>
@@ -271,5 +698,12 @@
         </li>
       </ul>
     </footer>
+    <noscript>
+      <p class="noscript-message">
+        Active JavaScript dans ton navigateur pour utiliser le quiz, les
+        sélecteurs et les filtres de la galerie.
+      </p>
+    </noscript>
+    <script src="script.js" defer></script>
   </body>
 </html>
